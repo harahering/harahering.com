@@ -184,6 +184,45 @@ ul, ol { padding-left: 1.4em; }
   pointer-events: none;
 }
 
+/* Pictures of the app: three side by side, or a row to swipe on a narrow screen */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.16));
+}
+.screens span {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .screens {
+    display: flex;
+    gap: 18px;
+    margin: 16px -16px 0;
+    padding: 12px 16px 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+  }
+  .screens li {
+    flex: 0 0 min(62%, 260px);
+    scroll-snap-align: start;
+  }
+}
+
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
